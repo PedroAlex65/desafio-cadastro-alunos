@@ -1,0 +1,42 @@
+<form>
+  <label>Aluno:
+    <input type="text" name="nome" [(ngModel)]="novoAluno.nome">
+  </label>
+  <br>
+  <br>
+  <label>
+    Primeira nota:
+    <input type="number" name="nota1" [(ngModel)]="novoAluno.primeiraNota" value="null">
+  </label>
+  <br>
+  <label>
+    Segunda nota:
+    <input type="number" name="nota2" [(ngModel)]="novoAluno.segundaNota">
+  </label>
+
+  <button type="button" (click)="cadastrar()">Cadastrar</button>
+</form>
+
+<h2>Relatório de Notas</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Nome do Aluno</th>
+      <th>Média</th>
+      <th>Condição</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let aluno of listaAlunos">
+      <td>{{aluno.nome}}</td>
+      <td>{{(aluno.primeiraNota + aluno.segundaNota) / 2}}</td>
+      <td [ngClass]="{
+        aprovado: aluno.situacao === 'Aprovado',
+        reprovado: aluno.situacao === 'Reprovado',
+        recuperacao: aluno.situacao === 'Recuperação'
+      }">{{aluno.situacao}}</td>
+    </tr>
+
+  </tbody>
+</table>
